@@ -1,14 +1,10 @@
-# Siketyan Tap
-
-> [!WARNING]
-> This tap has been moved to [s6n-jp/homebrew-tap](https://github.com/s6n-jp/homebrew-tap).  
-> Please upgrade your installation with `brew untap siketyan/tap && brew tap s6n-jp/tap`!
+# s6n-jp Tap
 
 ## How do I install these formulae?
 
-`brew install siketyan/tap/<formula>`
+`brew install s6n-jp/tap/<formula>`
 
-Or `brew tap siketyan/tap` and then `brew install <formula>`.
+Or `brew tap s6n-jp/tap` and then `brew install <formula>`.
 
 ## Documentation
 

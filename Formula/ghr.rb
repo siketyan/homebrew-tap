@@ -1,35 +1,32 @@
 class Ghr < Formula
   desc "Yet another repository management with auto-attaching profiles"
   homepage "https://github.com/siketyan/ghr"
-  version "0.4.1"
+  url "https://github.com/siketyan/ghr/archive/refs/tags/v0.4.5.tar.gz"
+  sha256 "d3a02931fdc8a7908fb723f231a41b8fb180b1a63dcd2f5a9b30219e97f67557"
   license "MIT"
 
-  on_macos do
-    if Hardware::CPU.intel?
-      url "https://github.com/siketyan/ghr/releases/download/v0.4.1/ghr-x86_64-apple-darwin.tar.gz"
-      sha256 "076b4d17f63ffe11a26e9a29b0e02a4b6c2d7a616aeca106f2b85d0021dfdb7b"
-    else
-      url "https://github.com/siketyan/ghr/releases/download/v0.4.1/ghr-aarch64-apple-darwin.tar.gz"
-      sha256 "6a26ef028e5330d89323cdc483a628b0887ae845be87a107d1533ca557115eb4"
-    end
-
-    def install
-      bin.install "ghr"
-    end
+  bottle do
+    root_url "https://github.com/s6n-jp/homebrew-tap/releases/download/ghr-0.4.5"
+    sha256 cellar: :any,                 arm64_sequoia: "402cbbea8bf9490a37a882b6c263d83dca3357ed8e81baacc6fadc23480b54f7"
+    sha256 cellar: :any,                 arm64_sonoma:  "e14c5a9ab62582e584b6057ff841084f96b591eb033753b7a4af141100ff2989"
+    sha256 cellar: :any,                 ventura:       "13384a5b1d60b6b3afe7f0e12fd35336fe8f2a6debc23548cdb075635cd8a8fd"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "c1c6e765cdac4d36fbadf58aeddb6692e51599e4492fc85a50528197443e833d"
   end
 
-  on_linux do
-    if Hardware::CPU.intel?
-      url "https://github.com/siketyan/ghr/releases/download/v0.4.1/ghr-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "81d1cb7d3deecb0c3fdf58e02c4f8eb09e36d156ee99ecbd7659f6a2834773a6"
-    else
-      url "https://github.com/siketyan/ghr/releases/download/v0.4.1/ghr-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "db5f0fcbc99ea5aee657aed87ac88aba50794f7b720e6b25457628609d19736a"
-    end
+  depends_on "rust" => :build
+  depends_on "libgit2"
+  depends_on "openssl@3"
 
-    def install
-      bin.install "ghr"
-    end
+  on_linux do
+    depends_on "pkg-config" => :build
+    depends_on "zlib"
+  end
+
+  def install
+    system "cargo", "install", *std_cargo_args
+
+    bash_completion.install "resources/shell/bash/ghr-completion.bash"
+    fish_completion.install "resources/shell/fish/ghr-completion.fish"
   end
 
   test do
